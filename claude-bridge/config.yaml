@@ -1,0 +1,27 @@
+name: "Claude Bridge"
+description: "Connects Claude AI to Home Assistant via MCP — monitors, debugs, and manages your smart home."
+version: "1.0.0"
+slug: "claude_bridge"
+init: false
+homeassistant_api: true
+arch:
+  - aarch64
+  - amd64
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: "MCP Server — add this as a remote connector in Claude.ai"
+options:
+  api_key: "replace-this-with-a-strong-secret"
+  notify_service: "notify.mobile_app"
+  watchdog_interval_minutes: 15
+  battery_threshold_pct: 20
+  zwave_addon_slug: "core_zwave_js"
+schema:
+  api_key: str
+  notify_service: str
+  watchdog_interval_minutes: int
+  battery_threshold_pct: int
+  zwave_addon_slug: str
+map:
+  - config:r

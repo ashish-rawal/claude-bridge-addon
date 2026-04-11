@@ -23,5 +23,3 @@ schema:
   watchdog_interval_minutes: int
   battery_threshold_pct: int
   zwave_addon_slug: str
-map:
-  - config:r
